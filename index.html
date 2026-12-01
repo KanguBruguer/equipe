@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b2314">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Equipe">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="icon" href="icone-192.png">
+<title>Equipe Kangu e Muu</title>
+<style>
+:root{--fundo:#f6f3ee;--card:#fff;--texto:#1f1a15;--fraco:#6f665c;--linha:#e6dfd5;--marca:#3b2314;--ouro:#e9a820;--ok:#1d7a46;--erro:#b3261e;
+--n0:#b8b0a5;--n1:#3f8f5f;--n2:#c9a227;--n3:#d9731f;--n4:#c0392b}
+@media (prefers-color-scheme:dark){:root{--fundo:#15110d;--card:#211b15;--texto:#f1ebe3;--fraco:#a79d91;--linha:#3a3027;--marca:#2a1a0f}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--marca);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+header b{font-size:17px;flex:1}
+header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:7px 12px;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:12px 16px calc(90px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--linha);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--fraco);font-size:12px;padding:6px 2px;border-radius:10px}
+nav button span{display:block;font-size:20px;line-height:1.1}
+nav button.ativa{color:var(--texto);font-weight:700;background:var(--fundo)}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:14px;margin:12px 0}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--fraco);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+h1{font-size:22px;margin:14px 0 4px}
+.sub{color:var(--fraco);font-size:14px;margin:0 0 6px}
+.grande{font-size:30px;font-weight:800;line-height:1.1}
+.linha{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--linha)}
+.linha:first-of-type{border-top:0}
+.linha .cresce{flex:1;min-width:0}
+.linha small{display:block;color:var(--fraco);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+.n0{background:var(--n0)}.n1{background:var(--n1)}.n2{background:var(--n2)}.n3{background:var(--n3)}.n4{background:var(--n4)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--fundo);border:1px solid var(--linha);border-radius:999px;padding:5px 11px;margin:3px 4px 3px 0;font-size:14px}
+.chip.res{border-style:dashed}
+button.b{background:var(--marca);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;width:100%}
+button.b.sec{background:none;color:var(--texto);border:1px solid var(--linha);font-weight:600}
+button.b.peq{width:auto;padding:8px 12px;font-size:14px}
+button.b.ok{background:var(--ok)}button.b.perigo{background:none;color:var(--erro);border:1px solid var(--erro)}
+button:disabled{opacity:.5}
+.botoes{display:flex;gap:8px;flex-wrap:wrap}.botoes>*{flex:1}
+label{display:block;font-size:14px;color:var(--fraco);margin:10px 0 4px}
+input[type=text],input[type=password],input[type=date],input[type=number],textarea,select{width:100%;background:var(--fundo);border:1px solid var(--linha);border-radius:10px;padding:11px 12px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok);flex:none}
+.qtd{width:92px!important;text-align:right}
+.vazio{color:var(--fraco);font-size:14px;padding:6px 0}
+.feita{text-decoration:line-through;color:var(--fraco)}
+.grupo{font-size:13px;color:var(--fraco);font-weight:700;margin:14px 0 2px;text-transform:uppercase}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;max-width:90vw;display:none}
+#marca-dagua{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.07;background-repeat:repeat}
+#capa{position:fixed;inset:0;z-index:40;background:var(--marca);color:#fff;display:none;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+body.escondido #capa{display:flex}
+dialog{border:0;border-radius:16px;padding:18px;width:min(92vw,520px);max-height:88vh;background:var(--card);color:var(--texto)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h3{margin:0 0 6px;font-size:19px}
+.entrar{max-width:400px;margin:8vh auto 0;padding:0 20px}
+.entrar .logo{width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 14px}
+.semana{display:flex;align-items:center;gap:8px;margin:8px 0}.semana b{flex:1;text-align:center}
+@media print{body{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="marca-dagua"></div>
+<div id="capa">Equipe Kangu e Muu</div>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+"use strict";
+const CFG = {
+  url: "https://vcacmmckmginsypgkjsy.supabase.co",
+  chave: "sb_publishable_4Np2hszxHwdrHtJxLxfIlg_u2Js1Ze5",
+  dominio: "equipe.kangu.app",
+};
+const sb = supabase.createClient(CFG.url, CFG.chave);
+const app = document.getElementById("app");
+let eu = null, pessoas = [], catalogo = [], aba = "hoje", semanaOffset = 0;
+
+/* ---------- utilidades ---------- */
+function h(tag, props, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "value") e.value = v;
+    else if (k === "checked") e.checked = !!v;
+    else if (v === true) e.setAttribute(k, "");
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const f of filhos.flat(9)) {
+    if (f == null || f === false) continue;
+    e.append(f.nodeType ? f : document.createTextNode(String(f)));
+  }
+  return e;
+}
+let toastT;
+function aviso(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(toastT); toastT = setTimeout(() => (t.style.display = "none"), 3200);
+}
+const pode = (k) => !!eu && (eu.papel === "dono" || eu.permissoes?.[k] === true);
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+// Dia de trabalho: depois da meia-noite (até 4h) ainda é o dia anterior.
+const hojeOp = () => iso(new Date(Date.now() - 4 * 3600 * 1000));
+const deIso = (s) => new Date(s + "T12:00:00");
+const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+const dataBonita = (s) => { const d = deIso(s); return `${DIAS[d.getDay()]}, ${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`; };
+const horaBonita = (ts) => new Date(ts).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+const nomeDe = (id) => pessoas.find((p) => p.id === id)?.nome || "—";
+const primeiroNome = (id) => nomeDe(id).split(" ")[0];
+const NIVEL = { fechado: ["Fechado", "n0"], calmo: ["Calmo", "n1"], normal: ["Normal", "n2"], forte: ["Forte", "n3"], "muito forte": ["Muito forte", "n4"] };
+const pill = (n) => h("span", { class: "pill " + (NIVEL[n]?.[1] || "n0") }, NIVEL[n]?.[0] || n);
+const PAPEL = { dono: "Dono", gerente: "Gerente", funcionario: "Funcionário" };
+const TURNOS = ["almoço", "noite", "madrugada"];
+function mesesDeCasa(entrada) {
+  if (!entrada) return null;
+  const a = deIso(entrada), b = deIso(hojeOp());
+  let m = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
+  if (b.getDate() < a.getDate()) m--;
+  return Math.max(0, m);
+}
+function tempoBonito(m) {
+  if (m == null) return "";
+  const anos = Math.floor(m / 12), meses = m % 12;
+  if (!anos && !meses) return "menos de 1 mês";
+  return [anos ? `${anos} ano${anos > 1 ? "s" : ""}` : "", meses ? `${meses} ${meses > 1 ? "meses" : "mês"}` : ""].filter(Boolean).join(" e ");
+}
+
+async function funcao(acao, dados = {}) {
+  const { data: s } = await sb.auth.getSession();
+  const r = await fetch(`${CFG.url}/functions/v1/pessoas`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: CFG.chave, Authorization: "Bearer " + (s.session?.access_token || CFG.chave) },
+    body: JSON.stringify({ acao, ...dados }),
+  });
+  const j = await r.json().catch(() => ({ erro: "Sem resposta do servidor." }));
+  if (!r.ok || j.erro) throw new Error(j.erro || "Erro " + r.status);
+  return j;
+}
+async function q(promessa) { const { data, error } = await promessa; if (error) throw new Error(error.message); return data; }
+function modal(titulo, corpo) {
+  const d = h("dialog", {}, h("h3", {}, titulo), corpo);
+  d.addEventListener("close", () => d.remove());
+  document.body.append(d); d.showModal(); return d;
+}
+
+/* ---------- proteção de tela ---------- */
+function marcaDagua() {
+  const m = document.getElementById("marca-dagua");
+  if (!eu) { m.style.backgroundImage = "none"; return; }
+  const c = document.createElement("canvas"); c.width = 260; c.height = 170;
+  const x = c.getContext("2d"); x.translate(20, 120); x.rotate(-0.42);
+  x.font = "600 15px system-ui,sans-serif"; x.fillStyle = "#888";
+  x.fillText(`${eu.nome} · ${new Date().toLocaleDateString("pt-BR")}`, 0, 0);
+  m.style.backgroundImage = `url(${c.toDataURL()})`;
+}
+const esconder = (sim) => document.body.classList.toggle("escondido", sim);
+document.addEventListener("visibilitychange", () => esconder(document.hidden));
+window.addEventListener("blur", () => esconder(true));
+window.addEventListener("focus", () => esconder(false));
+document.addEventListener("contextmenu", (e) => e.preventDefault());
+
+/* ---------- entrar ---------- */
+async function inicio() {
+  const { data } = await sb.auth.getSession();
+  if (data.session && (await carregarEu())) return desenhar();
+  telaEntrar();
+}
+async function carregarEu() {
+  const { data: u } = await sb.auth.getUser();
+  if (!u?.user) return false;
+  const { data } = await sb.from("pessoas").select("*").eq("id", u.user.id).maybeSingle();
+  if (!data || !data.ativo) { await sb.auth.signOut(); eu = null; return false; }
+  eu = data;
+  pessoas = (await sb.from("pessoas").select("*").order("nome")).data || [];
+  catalogo = (await sb.from("permissoes").select("*").order("ordem")).data || [];
+  marcaDagua();
+  return true;
+}
+async function telaEntrar() {
+  eu = null; marcaDagua();
+  app.replaceChildren(h("div", { class: "entrar" }, h("p", { class: "sub" }, "Carregando…")));
+  let temDono = true;
+  try { temDono = (await funcao("situacao")).tem_dono; } catch (e) { aviso(e.message); }
+  const usuario = h("input", { type: "text", autocomplete: "username", autocapitalize: "none", placeholder: "seu usuário" });
+  const senha = h("input", { type: "password", autocomplete: temDono ? "current-password" : "new-password", placeholder: "senha" });
+  const nome = h("input", { type: "text", placeholder: "seu nome" });
+  const senha2 = h("input", { type: "password", autocomplete: "new-password", placeholder: "repita a senha" });
+  const botao = h("button", { class: "b", type: "submit" }, temDono ? "Entrar" : "Criar meu acesso de dono");
+  const form = h("form", {
+    onsubmit: async (ev) => {
+      ev.preventDefault(); botao.disabled = true;
+      try {
+        const u = usuario.value.trim().toLowerCase();
+        if (!temDono) {
+          if (senha.value !== senha2.value) throw new Error("As duas senhas estão diferentes.");
+          await funcao("primeiro_acesso", { usuario: u, nome: nome.value, senha: senha.value });
+        }
+        const { error } = await sb.auth.signInWithPassword({ email: `${u}@${CFG.dominio}`, password: senha.value });
+        if (error) throw new Error("Usuário ou senha errados.");
+        if (!(await carregarEu())) throw new Error("Seu acesso está desligado. Fale com a gerente.");
+        desenhar();
+      } catch (e) { aviso(e.message); botao.disabled = false; }
+    },
+  },
+    h("img", { class: "logo", src: "icone-192.png", alt: "" }),
+    h("h1", { style: "text-align:center" }, "Equipe Kangu e Muu"),
+    h("p", { class: "sub", style: "text-align:center" }, temDono ? "Entre com o seu usuário." : "Primeiro acesso: crie o usuário do dono."),
+    !temDono && [h("label", {}, "Nome"), nome],
+    h("label", {}, "Usuário"), usuario,
+    h("label", {}, "Senha"), senha,
+    !temDono && [h("label", {}, "Repita a senha"), senha2],
+    h("div", { style: "height:16px" }), botao);
+  app.replaceChildren(h("div", { class: "entrar" }, form));
+}
+
+/* ---------- casca ---------- */
+const ABAS = [
+  { id: "hoje", nome: "Hoje", ico: "☀️", ver: () => true },
+  { id: "tarefas", nome: "Tarefas", ico: "✅", ver: () => pode("ver_tarefas") || pode("criar_tarefas") },
+  { id: "escala", nome: "Escala", ico: "📅", ver: () => pode("ver_escala") || pode("montar_escala") },
+  { id: "estoque", nome: "Estoque", ico: "📦", ver: () => pode("contar_estoque") || pode("editar_estoque") },
+  { id: "equipe", nome: "Equipe", ico: "👥", ver: () => pode("cadastrar_pessoas") },
+];
+const TELAS = { hoje: telaHoje, tarefas: telaTarefas, escala: telaEscala, estoque: telaEstoque, equipe: telaEquipe };
+async function desenhar() {
+  const visiveis = ABAS.filter((a) => a.ver());
+  if (!visiveis.some((a) => a.id === aba)) aba = "hoje";
+  const corpo = h("main", {}, h("p", { class: "sub" }, "Carregando…"));
+  app.replaceChildren(
+    h("header", {}, h("b", {}, "Equipe Kangu e Muu"), h("button", { onclick: telaConta }, eu.nome.split(" ")[0] + " ▾")),
+    corpo,
+    h("nav", {}, visiveis.map((a) => h("button", { class: a.id === aba ? "ativa" : "", onclick: () => { aba = a.id; desenhar(); } }, h("span", {}, a.ico), a.nome))));
+  try { corpo.replaceChildren(...(await TELAS[aba]())); }
+  catch (e) { corpo.replaceChildren(h("div", { class: "card" }, "Não deu para carregar: " + e.message)); }
+}
+function telaConta() {
+  const s1 = h("input", { type: "password", autocomplete: "new-password", placeholder: "nova senha (6 ou mais)" });
+  const d = modal("Minha conta", h("div", {},
+    h("p", { class: "sub" }, `${eu.nome} · ${PAPEL[eu.papel]} · usuário "${eu.usuario}"`),
+    h("label", {}, "Trocar a minha senha"), s1,
+    h("div", { style: "height:10px" }),
+    h("div", { class: "botoes" },
+      h("button", { class: "b", onclick: async () => {
+        if (s1.value.length < 6) return aviso("A senha precisa de 6 ou mais caracteres.");
+        const { error } = await sb.auth.updateUser({ password: s1.value });
+        aviso(error ? "Não deu para trocar." : "Senha trocada."); if (!error) d.close();
+      } }, "Trocar senha"),
+      h("button", { class: "b sec", onclick: () => d.close() }, "Fechar")),
+    h("div", { style: "height:10px" }),
+    h("button", { class: "b perigo", onclick: async () => { await sb.auth.signOut(); d.close(); telaEntrar(); } }, "Sair do app")));
+}
+
+/* ---------- HOJE ---------- */
+async function telaHoje() {
+  const dia = hojeOp(), dow = deIso(dia).getDay();
+  const [padrao, doDia, numeros, escala, presencas, itens, marcas, tarefas] = await Promise.all([
+    pode("ver_movimento") ? q(sb.from("movimento_padrao").select("*").eq("dia_semana", dow).order("ordem")) : [],
+    pode("ver_movimento") ? q(sb.from("movimento_dia").select("*").eq("data", dia).maybeSingle()) : null,
+    pode("ver_numeros") ? q(sb.from("movimento_numeros").select("*").eq("data", dia).maybeSingle()) : null,
+    pode("ver_escala") || pode("montar_escala") ? q(sb.from("escala").select("*").eq("data", dia)) : [],
+    q(sb.from("presenca").select("*").eq("data", dia).order("hora")),
+    pode("marcar_checklist") || pode("editar_checklist") ? q(sb.from("checklist_itens").select("*").eq("ativo", true).order("ordem")) : [],
+    pode("marcar_checklist") || pode("editar_checklist") ? q(sb.from("checklist_marcas").select("*").eq("data", dia)) : [],
+    pode("ver_tarefas") || pode("criar_tarefas") ? q(sb.from("tarefas").select("*").eq("data", dia).order("criada_em")) : [],
+  ]);
+  const [premios, meusPremios] = eu.entrada ? await Promise.all([
+    q(sb.from("premios_tempo").select("*").eq("ativo", true).order("meses")),
+    q(sb.from("premios_entregues").select("*").eq("pessoa", eu.id))]) : [[], []];
+  const out = [h("h1", {}, `Oi, ${eu.nome.split(" ")[0]}`), h("p", { class: "sub" }, dataBonita(dia))];
+
+  // Como vai ser o dia
+  if (pode("ver_movimento")) {
+    const ordem = ["calmo", "normal", "forte", "muito forte"];
+    const abertas = padrao.filter((f) => f.nivel !== "fechado");
+    const nivel = doDia?.nivel || abertas.map((f) => f.nivel).sort((a, b) => ordem.indexOf(b) - ordem.indexOf(a))[0] || "normal";
+    const picos = abertas.filter((f) => ["forte", "muito forte"].includes(f.nivel)).map((f) => f.faixa);
+    const card = h("div", { class: "card" }, h("h2", {}, "Como vai ser hoje"),
+      h("div", { class: "grande", style: `color:var(--${NIVEL[nivel][1]})` }, NIVEL[nivel][0]),
+      h("p", { class: "sub" }, picos.length ? "Pico: " + picos.join(" e ") + "." : "Sem horário de pico forte previsto."),
+      numeros?.pedidos_previstos != null && h("p", { class: "sub" }, `Pedidos previstos (só você vê): ${numeros.pedidos_previstos}`),
+      padrao.map((f) => h("div", { class: "linha" }, h("div", { class: "cresce" }, f.faixa), pill(f.nivel))),
+      doDia?.recado && h("div", { class: "linha" }, h("div", { class: "cresce" }, h("small", {}, "Recado do dia"), doDia.recado)));
+    if (pode("avisos_do_dia")) {
+      card.append(h("div", { style: "margin-top:10px" }, h("button", { class: "b sec peq", onclick: () => {
+        const t = h("textarea", { rows: "3", value: doDia?.recado || "", placeholder: "Ex.: hoje tem jogo às 21h30, deixar kits prontos às 20h." });
+        const sel = h("select", {}, ordem.map((n) => h("option", { value: n, selected: n === nivel }, NIVEL[n][0])));
+        const d = modal("Recado do dia", h("div", {}, h("label", {}, "Como vai ser o dia"), sel, h("label", {}, "Recado para a equipe"), t,
+          h("div", { style: "height:12px" }), h("div", { class: "botoes" },
+            h("button", { class: "b", onclick: async () => {
+              const { error } = await sb.from("movimento_dia").upsert({ data: dia, nivel: sel.value, recado: t.value.trim() || null });
+              if (error) return aviso("Não deu para salvar."); d.close(); desenhar();
+            } }, "Salvar"), h("button", { class: "b sec", onclick: () => d.close() }, "Cancelar"))));
+      } }, doDia?.recado ? "Mudar o recado" : "Escrever recado do dia")));
+    }
+    out.push(card);
+  }
+
+  // Presença
+  if (pode("marcar_presenca") && eu.papel !== "dono") {
+    const minhas = presencas.filter((p) => p.pessoa === eu.id), ultima = minhas[minhas.length - 1];
+    const marcar = async (tipo) => {
+      if (tipo === "vou faltar" && !confirm("Avisar que você vai faltar hoje?")) return;
+      const { error } = await sb.from("presenca").insert({ pessoa: eu.id, data: dia, tipo });
+      aviso(error ? "Não deu para marcar." : "Marcado: " + tipo + "."); desenhar();
+    };
+    out.push(h("div", { class: "card" }, h("h2", {}, "Minha presença"),
+      h("p", { class: "sub" }, ultima ? `Última marcação: ${ultima.tipo}, às ${horaBonita(ultima.hora)}.` : "Você ainda não marcou hoje."),
+      h("div", { class: "botoes" },
+        h("button", { class: "b ok", disabled: ultima?.tipo === "cheguei", onclick: () => marcar("cheguei") }, "Cheguei"),
+        h("button", { class: "b sec", disabled: ultima?.tipo !== "cheguei", onclick: () => marcar("saí") }, "Saí"),
+        h("button", { class: "b perigo", disabled: !!ultima, onclick: () => marcar("vou faltar") }, "Vou faltar"))));
+  }
+
+  // Quem trabalha hoje
+  if (pode("ver_escala") || pode("montar_escala")) {
+    const verPresenca = pode("ver_presenca_equipe");
+    const situacao = (id) => { const u = presencas.filter((p) => p.pessoa === id).pop(); return u ? `${u.tipo} ${horaBonita(u.hora)}` : "não marcou"; };
+    const card = h("div", { class: "card" }, h("h2", {}, "Quem trabalha hoje"));
+    if (!escala.length) card.append(h("div", { class: "vazio" }, "A escala de hoje ainda não foi montada."));
+    for (const t of TURNOS) {
+      const doTurno = escala.filter((e) => e.turno === t); if (!doTurno.length) continue;
+      card.append(h("div", { class: "grupo" }, t), h("div", {}, doTurno.map((e) =>
+        h("span", { class: "chip" + (e.reserva ? " res" : "") }, primeiroNome(e.pessoa), e.reserva && " (reserva)", verPresenca && h("small", { style: "color:var(--fraco)" }, "· " + situacao(e.pessoa))))));
+    }
+    out.push(card);
+  }
+
+  // Tempo de casa
+  if (eu.entrada && eu.papel !== "dono") {
+    const m = mesesDeCasa(eu.entrada);
+    const proximo = premios.find((p) => p.meses > m);
+    const aReceber = premios.filter((p) => p.meses <= m && !meusPremios.some((e) => e.premio === p.id));
+    out.push(h("div", { class: "card" }, h("h2", {}, "Meu tempo de casa"),
+      h("div", { class: "grande" }, tempoBonito(m)),
+      aReceber.map((p) => h("p", { class: "sub", style: "color:var(--ok);font-weight:700" }, `Você já conquistou: ${p.premio}. Fale com o Bruno.`)),
+      proximo ? h("p", { class: "sub" }, `Faltam ${tempoBonito(proximo.meses - m)} para: ${proximo.premio}.`) : null));
+  }
+
+  // Tarefas de hoje
+  if (pode("ver_tarefas") || pode("criar_tarefas")) {
+    const card = h("div", { class: "card" }, h("h2", {}, "Tarefas de hoje"));
+    if (!tarefas.length) card.append(h("div", { class: "vazio" }, "Nenhuma tarefa para hoje."));
+    tarefas.forEach((t) => card.append(linhaTarefa(t)));
+    out.push(card);
+  }
+
+  // Checklist
+  if (itens.length) {
+    for (const momento of ["abrir", "fechar"]) {
+      const lista = itens.filter((i) => i.momento === momento); if (!lista.length) continue;
+      const feitos = lista.filter((i) => marcas.some((m) => m.item === i.id)).length;
+      const card = h("div", { class: "card" }, h("h2", {}, `Checklist para ${momento} · ${feitos} de ${lista.length}`));
+      lista.forEach((i) => {
+        const m = marcas.find((x) => x.item === i.id);
+        card.append(h("label", { class: "linha", style: "margin:0;color:inherit;font-size:16px" },
+          h("input", { type: "checkbox", checked: !!m, disabled: !pode("marcar_checklist"), onchange: async (ev) => {
+            const r = ev.target.checked
+              ? await sb.from("checklist_marcas").insert({ item: i.id, data: dia, pessoa: eu.id })
+              : await sb.from("checklist_marcas").delete().eq("item", i.id).eq("data", dia);
+            if (r.error) aviso("Não deu para marcar."); desenhar();
+          } }),
+          h("div", { class: "cresce" + (m ? " feita" : "") }, i.texto, m && h("small", {}, `${primeiroNome(m.pessoa)}, ${horaBonita(m.hora)}`))));
+      });
+      out.push(card);
+    }
+  }
+  if (pode("editar_checklist")) out.push(h("button", { class: "b sec", onclick: editarChecklist }, "Editar os itens do checklist"));
+  return out;
+}
+async function editarChecklist() {
+  const itens = await q(sb.from("checklist_itens").select("*").eq("ativo", true).order("ordem"));
+  const texto = h("input", { type: "text", placeholder: "novo item" });
+  const momento = h("select", {}, h("option", { value: "abrir" }, "Para abrir"), h("option", { value: "fechar" }, "Para fechar"));
+  const d = modal("Itens do checklist", h("div", {},
+    itens.map((i) => h("div", { class: "linha" }, h("div", { class: "cresce" }, i.texto, h("small", {}, "para " + i.momento)),
+      h("button", { class: "b perigo peq", onclick: async () => { await sb.from("checklist_itens").update({ ativo: false }).eq("id", i.id); d.close(); editarChecklist(); } }, "Tirar"))),
+    h("label", {}, "Incluir item"), texto, h("div", { style: "height:8px" }), momento, h("div", { style: "height:12px" }),
+    h("div", { class: "botoes" },
+      h("button", { class: "b", onclick: async () => {
+        if (!texto.value.trim()) return;
+        const { error } = await sb.from("checklist_itens").insert({ texto: texto.value.trim(), momento: momento.value, ordem: itens.length * 10 + 10 });
+        if (error) return aviso("Não deu para incluir."); d.close(); editarChecklist();
+      } }, "Incluir"),
+      h("button", { class: "b sec", onclick: () => { d.close(); desenhar(); } }, "Pronto"))));
+}
+
+/* ---------- TAREFAS ---------- */
+function paraQuem(t) { return t.para_pessoa ? primeiroNome(t.para_pessoa) : t.para_grupo === "gerentes" ? "Gerentes" : "Toda a equipe"; }
+function linhaTarefa(t, comData) {
+  return h("label", { class: "linha", style: "margin:0;color:inherit;font-size:16px" },
+    h("input", { type: "checkbox", checked: t.feita, onchange: async (ev) => {
+      const { error } = await sb.rpc("concluir_tarefa", { p_id: t.id, p_feita: ev.target.checked });
+      if (error) aviso("Não deu para marcar."); desenhar();
+    } }),
+    h("div", { class: "cresce" + (t.feita ? " feita" : "") }, t.titulo,
+      h("small", {}, [comData && dataBonita(t.data), "Para: " + paraQuem(t), t.detalhe, t.feita && t.feita_por && `Feita por ${primeiroNome(t.feita_por)}`].filter(Boolean).join(" · "))),
+    pode("criar_tarefas") && h("button", { class: "b perigo peq", onclick: async (ev) => {
+      ev.preventDefault(); if (!confirm("Apagar esta tarefa?")) return;
+      await sb.from("tarefas").delete().eq("id", t.id); desenhar();
+    } }, "✕"));
+}
+async function telaTarefas() {
+  const dia = hojeOp();
+  const lista = await q(sb.from("tarefas").select("*").gte("data", iso(new Date(Date.now() - 14 * 864e5))).order("data").order("criada_em"));
+  const atrasadas = lista.filter((t) => t.data < dia && !t.feita), hoje = lista.filter((t) => t.data === dia), depois = lista.filter((t) => t.data > dia);
+  const bloco = (titulo, itens, vazio, comData) => h("div", { class: "card" }, h("h2", {}, titulo),
+    itens.length ? itens.map((t) => linhaTarefa(t, comData)) : h("div", { class: "vazio" }, vazio));
+  const out = [h("h1", {}, "Tarefas")];
+  if (pode("criar_tarefas")) out.push(h("button", { class: "b", onclick: novaTarefa }, "+ Nova tarefa"));
+  if (atrasadas.length) out.push(bloco("Atrasadas", atrasadas, "", true));
+  out.push(bloco("Hoje", hoje, "Nenhuma tarefa para hoje."), bloco("Próximos dias", depois, "Nada marcado.", true));
+  return out;
+}
+function novaTarefa() {
+  const titulo = h("input", { type: "text", placeholder: "Ex.: limpar a coifa" });
+  const detalhe = h("input", { type: "text", placeholder: "detalhe (se precisar)" });
+  const data = h("input", { type: "date", value: hojeOp() });
+  const ativos = pessoas.filter((p) => p.ativo);
+  const para = h("select", {}, h("option", { value: "g:equipe" }, "Toda a equipe"), h("option", { value: "g:gerentes" }, "Só gerentes"),
+    ativos.map((p) => h("option", { value: "p:" + p.id }, `${p.nome} (${PAPEL[p.papel]})`)));
+  const d = modal("Nova tarefa", h("div", {}, h("label", {}, "O que fazer"), titulo, h("label", {}, "Detalhe"), detalhe,
+    h("label", {}, "Para quem"), para, h("label", {}, "Dia"), data, h("div", { style: "height:12px" }),
+    h("div", { class: "botoes" },
+      h("button", { class: "b", onclick: async () => {
+        if (!titulo.value.trim()) return aviso("Escreva a tarefa.");
+        const [tipo, valor] = para.value.split(":");
+        const { error } = await sb.from("tarefas").insert({ titulo: titulo.value.trim(), detalhe: detalhe.value.trim() || null, data: data.value,
+          para_pessoa: tipo === "p" ? valor : null, para_grupo: tipo === "g" ? valor : null, criada_por: eu.id });
+        if (error) return aviso("Não deu para criar."); d.close(); desenhar();
+      } }, "Criar"),
+      h("button", { class: "b sec", onclick: () => d.close() }, "Cancelar"))));
+}
+
+/* ---------- ESCALA ---------- */
+async function telaEscala() {
+  const base = deIso(hojeOp()); const seg = new Date(base); seg.setDate(base.getDate() - ((base.getDay() + 6) % 7) + semanaOffset * 7);
+  const dias = [...Array(7)].map((_, i) => { const d = new Date(seg); d.setDate(seg.getDate() + i); return iso(d); });
+  const escala = await q(sb.from("escala").select("*").gte("data", dias[0]).lte("data", dias[6]));
+  const monta = pode("montar_escala");
+  const out = [h("h1", {}, "Escala"),
+    h("div", { class: "semana" }, h("button", { class: "b sec peq", onclick: () => { semanaOffset--; desenhar(); } }, "◀"),
+      h("b", {}, `${dataBonita(dias[0]).split(", ")[1]} a ${dataBonita(dias[6]).split(", ")[1]}`),
+      h("button", { class: "b sec peq", onclick: () => { semanaOffset++; desenhar(); } }, "▶"))];
+  for (const dia of dias) {
+    const doDia = escala.filter((e) => e.data === dia);
+    const card = h("div", { class: "card" }, h("h2", {}, dataBonita(dia) + (dia === hojeOp() ? " · hoje" : "")));
+    if (!doDia.length) card.append(h("div", { class: "vazio" }, "Ninguém na escala."));
+    for (const t of TURNOS) {
+      const doTurno = doDia.filter((e) => e.turno === t); if (!doTurno.length) continue;
+      card.append(h("div", { class: "grupo" }, t), h("div", {}, doTurno.map((e) => h("span", { class: "chip" + (e.reserva ? " res" : "") },
+        primeiroNome(e.pessoa), e.reserva && " (reserva)",
+        monta && h("b", { style: "cursor:pointer;color:var(--erro)", onclick: async () => { if (!confirm(`Tirar ${primeiroNome(e.pessoa)} deste turno?`)) return; await sb.from("escala").delete().eq("id", e.id); desenhar(); } }, "✕")))));
+    }
+    if (monta) card.append(h("div", { style: "margin-top:8px" }, h("button", { class: "b sec peq", onclick: () => porNaEscala(dia) }, "+ Pôr alguém")));
+    out.push(card);
+  }
+  return out;
+}
+function porNaEscala(dia) {
+  const quem = h("select", {}, pessoas.filter((p) => p.ativo && p.papel !== "dono").map((p) => h("option", { value: p.id }, p.nome)));
+  const turno = h("select", {}, TURNOS.map((t) => h("option", { value: t, selected: t === "noite" }, t)));
+  const reserva = h("input", { type: "checkbox" });
+  const d = modal("Pôr na escala · " + dataBonita(dia), h("div", {}, h("label", {}, "Quem"), quem, h("label", {}, "Turno"), turno,
+    h("label", { class: "linha", style: "color:inherit" }, reserva, h("div", { class: "cresce" }, "É reserva (só vem se alguém faltar)")),
+    h("div", { class: "botoes" },
+      h("button", { class: "b", onclick: async () => {
+        if (!quem.value) return aviso("Cadastre alguém primeiro.");
+        const { error } = await sb.from("escala").insert({ pessoa: quem.value, data: dia, turno: turno.value, reserva: reserva.checked });
+        if (error) return aviso(error.code === "23505" ? "Essa pessoa já está nesse turno." : "Não deu para salvar."); d.close(); desenhar();
+      } }, "Salvar"),
+      h("button", { class: "b sec", onclick: () => d.close() }, "Cancelar"))));
+}
+
+/* ---------- ESTOQUE ---------- */
+async function telaEstoque() {
+  const dia = hojeOp();
+  const [itens, contagens] = await Promise.all([
+    q(sb.from("estoque_itens").select("*").eq("ativo", true).order("ordem")),
+    q(sb.from("estoque_contagens").select("*").eq("data", dia))]);
+  const campos = new Map();
+  const card = h("div", { class: "card" }, h("h2", {}, "Contagem de " + dataBonita(dia)));
+  const grupos = [...new Set(itens.map((i) => i.fornecedor || "Outros"))];
+  for (const g of grupos) {
+    card.append(h("div", { class: "grupo" }, g));
+    itens.filter((i) => (i.fornecedor || "Outros") === g).forEach((i) => {
+      const c = contagens.find((x) => x.item === i.id);
+      const campo = h("input", { class: "qtd", type: "number", inputmode: "decimal", min: "0", step: "0.5", value: c ? c.quantidade : "", disabled: !pode("contar_estoque") });
+      campos.set(i.id, campo);
+      card.append(h("div", { class: "linha" }, h("div", { class: "cresce" }, i.nome, h("small", {}, i.unidade)), campo,
+        pode("editar_estoque") && h("button", { class: "b perigo peq", onclick: async () => { if (!confirm(`Tirar "${i.nome}" da contagem?`)) return; await sb.from("estoque_itens").update({ ativo: false }).eq("id", i.id); desenhar(); } }, "✕")));
+    });
+  }
+  if (!itens.length) card.append(h("div", { class: "vazio" }, "Nenhum item cadastrado."));
+  const textoContagem = () => `Contagem ${dataBonita(dia)}\n` + grupos.map((g) => `\n${g}\n` + itens.filter((i) => (i.fornecedor || "Outros") === g)
+    .map((i) => `${i.nome}: ${campos.get(i.id).value || "—"} ${i.unidade}`).join("\n")).join("\n");
+  const out = [h("h1", {}, "Estoque"), card];
+  if (pode("contar_estoque")) out.push(h("div", { class: "botoes" },
+    h("button", { class: "b", onclick: async () => {
+      const linhas = [...campos].filter(([, c]) => c.value !== "").map(([item, c]) => ({ item, data: dia, quantidade: Number(c.value), pessoa: eu.id, hora: new Date().toISOString() }));
+      if (!linhas.length) return aviso("Preencha pelo menos um item.");
+      const { error } = await sb.from("estoque_contagens").upsert(linhas);
+      aviso(error ? "Não deu para salvar." : `Contagem salva (${linhas.length} itens).`);
+    } }, "Salvar contagem"),
+    h("button", { class: "b sec", onclick: async () => { try { await navigator.clipboard.writeText(textoContagem()); aviso("Contagem copiada."); } catch { aviso("Não deu para copiar."); } } }, "Copiar")));
+  if (pode("editar_estoque")) out.push(h("div", { style: "height:10px" }), h("button", { class: "b sec", onclick: () => {
+    const nome = h("input", { type: "text", placeholder: "Ex.: Maionese Vigor" }), un = h("input", { type: "text", placeholder: "pacote, caixa, kg…", value: "pacote" });
+    const forn = h("input", { type: "text", placeholder: "Ex.: Mega G", list: "fornecedores" });
+    const d = modal("Novo item do estoque", h("div", {}, h("label", {}, "Item"), nome, h("label", {}, "Como conta"), un, h("label", {}, "Fornecedor"), forn,
+      h("datalist", { id: "fornecedores" }, grupos.map((g) => h("option", { value: g }))), h("div", { style: "height:12px" }),
+      h("div", { class: "botoes" }, h("button", { class: "b", onclick: async () => {
+        if (!nome.value.trim()) return;
+        const { error } = await sb.from("estoque_itens").insert({ nome: nome.value.trim(), unidade: un.value.trim() || "un", fornecedor: forn.value.trim() || null, ordem: itens.length * 10 + 10 });
+        if (error) return aviso("Não deu para incluir."); d.close(); desenhar();
+      } }, "Incluir"), h("button", { class: "b sec", onclick: () => d.close() }, "Cancelar"))));
+  } }, "+ Novo item"));
+  return out;
+}
+
+/* ---------- EQUIPE (cadastro com hierarquia) ---------- */
+async function telaEquipe() {
+  pessoas = await q(sb.from("pessoas").select("*").order("nome"));
+  const possoMexer = (p) => p.papel !== "dono" && (eu.papel === "dono" || p.papel === "funcionario");
+  const linha = (p) => h("div", { class: "linha" }, h("div", { class: "cresce" + (p.ativo ? "" : " feita") }, p.nome,
+    h("small", {}, [PAPEL[p.papel], p.funcao, p.turno, p.entrada && tempoBonito(mesesDeCasa(p.entrada)) + " de casa", `usuário "${p.usuario}"`, !p.ativo && "desligado"].filter(Boolean).join(" · "))),
+    possoMexer(p) && h("button", { class: "b sec peq", onclick: () => formPessoa(p) }, "Editar"));
+  const ativos = pessoas.filter((p) => p.ativo), fora = pessoas.filter((p) => !p.ativo);
+  return [h("h1", {}, "Equipe"), h("button", { class: "b", onclick: () => formPessoa(null) }, "+ Cadastrar pessoa"),
+    eu.papel === "dono" ? h("div", { style: "margin-top:8px" }, h("button", { class: "b sec", onclick: telaPremios }, "Prêmios por tempo de casa")) : null,
+    h("div", { class: "card" }, h("h2", {}, `Ativos · ${ativos.length}`), ativos.map(linha)),
+    fora.length ? h("div", { class: "card" }, h("h2", {}, "Desligados"), fora.map(linha)) : null];
+}
+function formPessoa(p) {
+  const novo = !p, souDono = eu.papel === "dono";
+  const nome = h("input", { type: "text", value: p?.nome || "", placeholder: "Nome" });
+  const usuario = h("input", { type: "text", value: p?.usuario || "", placeholder: "ex.: maria", autocapitalize: "none", disabled: !novo });
+  const funcao = h("input", { type: "text", value: p?.funcao || "", placeholder: "chapa, montagem, fritadeira…" });
+  const turno = h("input", { type: "text", value: p?.turno || "", placeholder: "noite, madrugada…" });
+  const entrada = h("input", { type: "date", value: p?.entrada || (novo ? hojeOp() : "") });
+  const senha = h("input", { type: "password", autocomplete: "new-password", placeholder: "senha para o primeiro acesso (6 ou mais)" });
+  const papel = h("select", { disabled: !souDono }, h("option", { value: "funcionario", selected: (p?.papel || "funcionario") === "funcionario" }, "Funcionário"),
+    souDono && h("option", { value: "gerente", selected: p?.papel === "gerente" }, "Gerente"));
+  const caixas = new Map(), areaPerms = h("div", {});
+  const TITULO = { funcionario: "O que todo funcionário pode ter", gerente: "Só para gerente", dono: "Sigiloso" };
+  const desenhaPerms = (primeiraVez) => {
+    const antes = new Map([...caixas].map(([k, c]) => [k, c.checked])); caixas.clear(); areaPerms.replaceChildren();
+    for (const nivel of ["funcionario", "gerente", "dono"]) {
+      if (!souDono && nivel !== "funcionario") continue;          // gerente só enxerga as opções de funcionário
+      if (papel.value === "funcionario" && nivel === "dono") continue;
+      const doNivel = catalogo.filter((c) => c.nivel === nivel); if (!doNivel.length) continue;
+      areaPerms.append(h("div", { class: "grupo" }, TITULO[nivel]));
+      doNivel.forEach((c) => {
+        const padrao = novo ? (nivel === "funcionario" || (nivel === "gerente" && papel.value === "gerente")) : p.permissoes?.[c.chave] === true;
+        const marcado = primeiraVez || !antes.has(c.chave) ? padrao : antes.get(c.chave);
+        const cx = h("input", { type: "checkbox", checked: marcado }); caixas.set(c.chave, cx);
+        areaPerms.append(h("label", { class: "linha", style: "margin:0;color:inherit;font-size:16px" }, cx, h("div", { class: "cresce" }, c.nome, h("small", {}, c.explicacao))));
+      });
+    }
+  };
+  papel.addEventListener("change", () => desenhaPerms(novo)); desenhaPerms(true);
+  const perms = () => Object.fromEntries([...caixas].filter(([, c]) => c.checked).map(([k]) => [k, true]));
+  const tenta = async (fn, ok) => { try { await fn(); aviso(ok); d.close(); desenhar(); } catch (e) { aviso(e.message); } };
+  const d = modal(novo ? "Cadastrar pessoa" : "Editar " + p.nome.split(" ")[0], h("div", {},
+    h("label", {}, "Nome"), nome, h("label", {}, "Usuário para entrar"), usuario,
+    h("label", {}, "Tipo"), papel, h("label", {}, "Função"), funcao, h("label", {}, "Turno"), turno,
+    h("label", {}, "Entrou na casa em"), entrada,
+    novo && [h("label", {}, "Senha inicial"), senha, h("p", { class: "sub" }, "A pessoa troca a senha depois, em \"Minha conta\".")],
+    h("h3", { style: "margin-top:16px" }, "O que ela pode ver e fazer"), areaPerms, h("div", { style: "height:14px" }),
+    h("div", { class: "botoes" },
+      h("button", { class: "b", onclick: () => novo
+        ? tenta(() => funcao("criar", { nome: nome.value, usuario: usuario.value, papel: papel.value, funcao: funcao.value, turno: turno.value, entrada: entrada.value || null, senha: senha.value, permissoes: perms() }), "Pessoa cadastrada.")
+        : tenta(() => funcao("atualizar", { id: p.id, nome: nome.value, papel: papel.value, funcao: funcao.value, turno: turno.value, entrada: entrada.value || null, permissoes: perms(), ativo: p.ativo }), "Salvo.") }, "Salvar"),
+      h("button", { class: "b sec", onclick: () => d.close() }, "Cancelar")),
+    !novo && h("div", {}, h("div", { style: "height:10px" }), h("div", { class: "botoes" },
+      h("button", { class: "b sec", onclick: () => {
+        const s = prompt("Nova senha para " + p.nome.split(" ")[0] + " (6 ou mais):"); if (!s) return;
+        tenta(() => funcao("senha", { id: p.id, senha: s }), "Senha trocada.");
+      } }, "Trocar a senha"),
+      h("button", { class: "b perigo", onclick: () => { if (!confirm(p.ativo ? `Desligar o acesso de ${p.nome}?` : `Religar o acesso de ${p.nome}?`)) return;
+        tenta(() => funcao("atualizar", { id: p.id, nome: p.nome, papel: p.papel, funcao: p.funcao, turno: p.turno, permissoes: p.permissoes, ativo: !p.ativo }), p.ativo ? "Acesso desligado." : "Acesso religado."); } },
+        p.ativo ? "Desligar acesso" : "Religar acesso")))));
+}
+
+async function telaPremios() {
+  const [premios, entregues] = await Promise.all([
+    q(sb.from("premios_tempo").select("*").eq("ativo", true).order("meses")),
+    q(sb.from("premios_entregues").select("*"))]);
+  const meses = h("input", { type: "number", min: "1", inputmode: "numeric", placeholder: "meses de casa (ex.: 12)" });
+  const premio = h("input", { type: "text", placeholder: "Ex.: item de até R$ 300 à sua escolha" });
+  const pendentes = [];
+  for (const pes of pessoas.filter((x) => x.ativo && x.papel !== "dono" && x.entrada)) {
+    const m = mesesDeCasa(pes.entrada);
+    premios.filter((pr) => pr.meses <= m && !entregues.some((e) => e.pessoa === pes.id && e.premio === pr.id)).forEach((pr) => pendentes.push({ pes, pr }));
+  }
+  const d = modal("Prêmios por tempo de casa", h("div", {},
+    h("div", { class: "grupo" }, "Para entregar"),
+    pendentes.length ? pendentes.map(({ pes, pr }) => h("div", { class: "linha" }, h("div", { class: "cresce" }, pes.nome, h("small", {}, `${tempoBonito(mesesDeCasa(pes.entrada))} de casa · ${pr.premio}`)),
+      h("button", { class: "b ok peq", onclick: async () => {
+        const item = prompt(`O que ${pes.nome.split(" ")[0]} escolheu?`); if (item === null) return;
+        const { error } = await sb.from("premios_entregues").insert({ pessoa: pes.id, premio: pr.id, item: item.trim() || null, data: hojeOp(), entregue_por: eu.id });
+        if (error) return aviso("Não deu para marcar."); d.close(); telaPremios();
+      } }, "Entregue"))) : h("div", { class: "vazio" }, "Ninguém com prêmio para receber agora."),
+    h("div", { class: "grupo" }, "A escada"),
+    premios.length ? premios.map((pr) => h("div", { class: "linha" }, h("div", { class: "cresce" }, tempoBonito(pr.meses), h("small", {}, pr.premio)),
+      h("button", { class: "b perigo peq", onclick: async () => { if (!confirm("Tirar este prêmio da escada?")) return; await sb.from("premios_tempo").update({ ativo: false }).eq("id", pr.id); d.close(); telaPremios(); } }, "Tirar")))
+      : h("div", { class: "vazio" }, "Nenhum prêmio cadastrado ainda."),
+    h("label", {}, "Novo degrau: com quantos meses de casa"), meses, h("label", {}, "O prêmio"), premio, h("div", { style: "height:12px" }),
+    h("div", { class: "botoes" },
+      h("button", { class: "b", onclick: async () => {
+        const n = parseInt(meses.value, 10); if (!n || !premio.value.trim()) return aviso("Preencha os meses e o prêmio.");
+        const { error } = await sb.from("premios_tempo").upsert({ meses: n, premio: premio.value.trim(), ativo: true }, { onConflict: "meses" });
+        if (error) return aviso("Não deu para salvar."); d.close(); telaPremios();
+      } }, "Incluir"),
+      h("button", { class: "b sec", onclick: () => { d.close(); desenhar(); } }, "Pronto"))));
+}
+
+sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT" && eu) telaEntrar(); });
+inicio();
+</script>
+</body>
+</html>
